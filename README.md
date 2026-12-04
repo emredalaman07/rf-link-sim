@@ -1,4 +1,4 @@
-# rf-link-sim
+# RFLink
 
 Spread-spectrum wireless link and baseband simulator in C++20.
 
