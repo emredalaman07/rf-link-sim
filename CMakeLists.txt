@@ -13,6 +13,8 @@ endif()
 
 add_library(rflink STATIC
     src/bit_buffer.cpp
+    src/crc32.cpp
+    src/frame.cpp
 )
 target_include_directories(rflink PUBLIC include)
 
@@ -21,3 +23,7 @@ enable_testing()
 add_executable(test_bit_buffer tests/test_bit_buffer.cpp)
 target_link_libraries(test_bit_buffer PRIVATE rflink)
 add_test(NAME bit_buffer COMMAND test_bit_buffer)
+
+add_executable(test_frame tests/test_frame.cpp)
+target_link_libraries(test_frame PRIVATE rflink)
+add_test(NAME frame COMMAND test_frame)
