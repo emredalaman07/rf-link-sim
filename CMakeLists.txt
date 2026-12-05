@@ -15,6 +15,8 @@ add_library(rflink STATIC
     src/bit_buffer.cpp
     src/crc32.cpp
     src/frame.cpp
+    src/hamming.cpp
+    src/interleaver.cpp
 )
 target_include_directories(rflink PUBLIC include)
 
@@ -27,3 +29,7 @@ add_test(NAME bit_buffer COMMAND test_bit_buffer)
 add_executable(test_frame tests/test_frame.cpp)
 target_link_libraries(test_frame PRIVATE rflink)
 add_test(NAME frame COMMAND test_frame)
+
+add_executable(test_fec tests/test_fec.cpp)
+target_link_libraries(test_fec PRIVATE rflink)
+add_test(NAME fec COMMAND test_fec)
