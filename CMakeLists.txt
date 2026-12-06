@@ -17,6 +17,7 @@ add_library(rflink STATIC
     src/frame.cpp
     src/hamming.cpp
     src/interleaver.cpp
+    src/modulation.cpp
 )
 target_include_directories(rflink PUBLIC include)
 
@@ -33,3 +34,7 @@ add_test(NAME frame COMMAND test_frame)
 add_executable(test_fec tests/test_fec.cpp)
 target_link_libraries(test_fec PRIVATE rflink)
 add_test(NAME fec COMMAND test_fec)
+
+add_executable(test_modulation tests/test_modulation.cpp)
+target_link_libraries(test_modulation PRIVATE rflink)
+add_test(NAME modulation COMMAND test_modulation)
