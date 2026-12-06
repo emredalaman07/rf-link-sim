@@ -18,6 +18,8 @@ add_library(rflink STATIC
     src/hamming.cpp
     src/interleaver.cpp
     src/modulation.cpp
+    src/lfsr.cpp
+    src/spread.cpp
 )
 target_include_directories(rflink PUBLIC include)
 
@@ -38,3 +40,7 @@ add_test(NAME fec COMMAND test_fec)
 add_executable(test_modulation tests/test_modulation.cpp)
 target_link_libraries(test_modulation PRIVATE rflink)
 add_test(NAME modulation COMMAND test_modulation)
+
+add_executable(test_spread tests/test_spread.cpp)
+target_link_libraries(test_spread PRIVATE rflink)
+add_test(NAME spread COMMAND test_spread)
