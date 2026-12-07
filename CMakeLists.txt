@@ -22,8 +22,12 @@ add_library(rflink STATIC
     src/spread.cpp
     src/channel.cpp
     src/arq.cpp
+    src/link_pipeline.cpp
 )
 target_include_directories(rflink PUBLIC include)
+
+add_executable(rflink_cli src/main.cpp)
+target_link_libraries(rflink_cli PRIVATE rflink)
 
 enable_testing()
 
@@ -54,3 +58,7 @@ add_test(NAME channel COMMAND test_channel)
 add_executable(test_arq tests/test_arq.cpp)
 target_link_libraries(test_arq PRIVATE rflink)
 add_test(NAME arq COMMAND test_arq)
+
+add_executable(test_pipeline tests/test_pipeline.cpp)
+target_link_libraries(test_pipeline PRIVATE rflink)
+add_test(NAME pipeline COMMAND test_pipeline)
