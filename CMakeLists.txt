@@ -20,6 +20,7 @@ add_library(rflink STATIC
     src/modulation.cpp
     src/lfsr.cpp
     src/spread.cpp
+    src/channel.cpp
 )
 target_include_directories(rflink PUBLIC include)
 
@@ -44,3 +45,7 @@ add_test(NAME modulation COMMAND test_modulation)
 add_executable(test_spread tests/test_spread.cpp)
 target_link_libraries(test_spread PRIVATE rflink)
 add_test(NAME spread COMMAND test_spread)
+
+add_executable(test_channel tests/test_channel.cpp)
+target_link_libraries(test_channel PRIVATE rflink)
+add_test(NAME channel COMMAND test_channel)
