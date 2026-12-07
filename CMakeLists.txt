@@ -21,6 +21,7 @@ add_library(rflink STATIC
     src/lfsr.cpp
     src/spread.cpp
     src/channel.cpp
+    src/arq.cpp
 )
 target_include_directories(rflink PUBLIC include)
 
@@ -49,3 +50,7 @@ add_test(NAME spread COMMAND test_spread)
 add_executable(test_channel tests/test_channel.cpp)
 target_link_libraries(test_channel PRIVATE rflink)
 add_test(NAME channel COMMAND test_channel)
+
+add_executable(test_arq tests/test_arq.cpp)
+target_link_libraries(test_arq PRIVATE rflink)
+add_test(NAME arq COMMAND test_arq)
